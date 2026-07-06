@@ -1,0 +1,426 @@
+slots:
+  "-5":
+    name: library
+    class: null
+    select: null
+    type:
+      events: []
+      methods: []
+  "-4":
+    name: system
+    class: null
+    select: null
+    type:
+      events: []
+      methods: []
+  "-3":
+    name: player
+    class: null
+    select: null
+    type:
+      events: []
+      methods: []
+  "-2":
+    name: construct
+    class: null
+    select: null
+    type:
+      events: []
+      methods: []
+  "-1":
+    name: unit
+    class: null
+    select: null
+    type:
+      events: []
+      methods: []
+handlers:
+  - key: 1
+    filter:
+      slotKey: -5
+      signature: onStart()
+      args: []
+    code: >-
+      ;(function()
+
+      local a={}local b=0;function library.addEventHandlers(c)if not c or c.onEvent and c.triggerEvent then return false end;b=b+1;a[b]=c;local d,e,f='table','function','thread'if d~=type(c)then error('You can only add event handlers to table objects!')end;local g={}local function h(c)local i=type(c)return e==i or d==i and h(getmetatable(c).__call)or f==i end;c.onEvent=function(self,j,k,l)if not h(k)then error('Event handler must be a function, a callable object or a thread!')end;l=l or self;if d~=type(l)then error('The value of self must be a table!')end;if not g[j]then g[j]={_=0}end;local m=f==type(k)and function(...)coroutine.resume(k,...)end or k;local k=g[j]local n=k._+1;k[n]={m,l}k._=n;return n end;c.clearEvent=function(self,j,o)if g[j]and g[j][o]then g[j][o]=nil end end;c.clearAllEvents=function(self)g={}end;c.triggerEvent=function(self,j,...)local p=g[j]if p then for q=1,p._ do local k=p[q]if k then k[1](k[2],...)end end end end;return true end;function library.clearAllEventHandlers()for q=1,b do local c=a[q]if c and c.clearAllEvents then c:clearAllEvents()end end end
+
+      end)()
+  - key: 2
+    filter:
+      slotKey: -5
+      signature: onStart()
+      args: []
+    code: >-
+      ;(function()
+
+      local a=DULibrary or{}function a.getLinks(b,c)local d={}if not b then b={}end;for e,f in pairs(unit.getOutPlugs())do local g=unit[f.name]if'table'==type(g)and'function'==type(g.getClass)then local h=true;for i,j in pairs(b)do if not('function'==type(g[i])and j==g[i]():sub(1,#j))then h=false;break end end;if h then if c then table.insert(d,g)else d[f.name]=g end end end end;return d end;function a.getLinksByClass(k,c)return a.getLinks({getClass=k},c)end;function a.getLinkByClass(k)return a.getLinksByClass(k,true)[1]end;function a.getCoreUnit()return a.getLinkByClass('CoreUnit')end;function a.getLinkByName(l)local m=a.getCoreUnit()if not m then error('getLinkByName requires a linked CoreUnit to work')end;local d=a.getLinks()for n,o in pairs(d)do if l==m.getElementNameById(o.getLocalId())then return o end end end
+
+      end)()
+  - key: 3
+    filter:
+      slotKey: -5
+      signature: onStart()
+      args: []
+    code: ""
+  - key: 4
+    filter:
+      slotKey: -5
+      signature: onStart()
+      args: []
+    code: |-
+      library.addEventHandlers(library)
+      library.addEventHandlers(system)
+      library.addEventHandlers(player)
+      library.addEventHandlers(construct)
+      library.addEventHandlers(unit)
+  - key: 5
+    filter:
+      slotKey: -4
+      signature: onActionStart(action)
+      args:
+        - variable: "*"
+    code: system:triggerEvent('onActionStart',action)
+  - key: 6
+    filter:
+      slotKey: -4
+      signature: onActionLoop(action)
+      args:
+        - variable: "*"
+    code: system:triggerEvent('onActionLoop',action)
+  - key: 7
+    filter:
+      slotKey: -4
+      signature: onActionStop(action)
+      args:
+        - variable: "*"
+    code: system:triggerEvent('onActionStop',action)
+  - key: 8
+    filter:
+      slotKey: -4
+      signature: onUpdate()
+      args: []
+    code: system:triggerEvent('onUpdate')
+  - key: 9
+    filter:
+      slotKey: -4
+      signature: onFlush()
+      args: []
+    code: system:triggerEvent('onFlush')
+  - key: 10
+    filter:
+      slotKey: -4
+      signature: onInputText(text)
+      args:
+        - variable: "*"
+    code: system:triggerEvent('onInputText',text)
+  - key: 11
+    filter:
+      slotKey: -4
+      signature: onCameraChanged(mode)
+      args:
+        - variable: "*"
+    code: system:triggerEvent('onCameraChanged',mode)
+  - key: 12
+    filter:
+      slotKey: -3
+      signature: onParentChanged(oldId,newId)
+      args:
+        - variable: "*"
+        - variable: "*"
+    code: player:triggerEvent('onParentChanged',oldId,newId)
+  - key: 13
+    filter:
+      slotKey: -2
+      signature: onDocked(id)
+      args:
+        - variable: "*"
+    code: construct:triggerEvent('onDocked',id)
+  - key: 14
+    filter:
+      slotKey: -2
+      signature: onUndocked(id)
+      args:
+        - variable: "*"
+    code: construct:triggerEvent('onUndocked',id)
+  - key: 15
+    filter:
+      slotKey: -2
+      signature: onPlayerBoarded(id)
+      args:
+        - variable: "*"
+    code: construct:triggerEvent('onPlayerBoarded',id)
+  - key: 16
+    filter:
+      slotKey: -2
+      signature: onVRStationEntered(id)
+      args:
+        - variable: "*"
+    code: construct:triggerEvent('onVRStationEntered',id)
+  - key: 17
+    filter:
+      slotKey: -2
+      signature: onConstructDocked(id)
+      args:
+        - variable: "*"
+    code: construct:triggerEvent('onConstructDocked',id)
+  - key: 18
+    filter:
+      slotKey: -2
+      signature: onPvPTimer(active)
+      args:
+        - variable: "*"
+    code: construct:triggerEvent('onPvPTimer',active)
+  - key: 19
+    filter:
+      slotKey: -1
+      signature: onStop()
+      args: []
+    code: unit:triggerEvent('onStop')
+  - key: 20
+    filter:
+      slotKey: -1
+      signature: onTimer(timerId)
+      args:
+        - variable: "*"
+    code: unit:triggerEvent('onTimer',timerId)
+  - key: 21
+    filter:
+      slotKey: -1
+      signature: onStart()
+      args: []
+    code: >
+      Steps=50 --export: number of fade steps, off to on
+
+      DimTime_s=4 --export: fade duration in seconds, off to on
+
+      PollPeriod_s=1 --export: how often to poll the detectors for presence
+
+      NDetTag="ndet" --export: substring marking a detection zone as a suppression zone
+
+      PulseTime_s=0.3 --export: how long the shutdown switch stays activated
+
+      R=2.4 --export: target light color R
+
+      G=2.2 --export: target light color G
+
+      B=2.0 --export: target light color B
+
+      HideWidget=true --export
+
+      ------------------------------------------------------------------------
+
+      -- Lights Dimmer
+
+      --
+
+      -- Fades linked lights in when a detection zone is occupied, and back out
+
+      -- when it (and every other presence zone) is empty. WHAT TO LINK: any
+
+      -- number of LightUnits, one or more DetectionZoneUnits, and (recommended)
+
+      -- one ManualSwitch used for a clean shutdown pulse - see WIRING NOTE
+
+      -- below. Everything is auto-detected by class at boot; slot names/order
+
+      -- don't matter.
+
+      --
+
+      -- Detection zones whose in-game NAME contains NDetTag (case-insensitive,
+
+      -- default "ndet") are treated as SUPPRESSION zones instead of presence
+
+      -- zones: occupying one dims the lights even while a presence zone is
+
+      -- still occupied (e.g. a pilot seat inside a room whose main zone still
+
+      -- reads the room as occupied), but does NOT power the board off - only
+
+      -- an empty PRESENCE zone does that. With exactly one zone total, this
+
+      -- name check is skipped entirely and it's just treated as presence.
+
+      --
+
+      -- WIRING NOTE (external circuit, not part of this script):
+
+      -- This PB does not control its own power directly, so it can't just be
+
+      -- powered by the detection zone(s) - the instant presence drops the PB
+
+      -- would lose power before it ever got to run the fade-out. Expected
+
+      -- setup is a latch built from a counter: a presence signal INCREMENTS
+
+      -- the counter, keeping this PB powered even after the signal itself
+
+      -- stops (e.g. players briefly leaving the zone). This script then
+
+      -- activates the linked ManualSwitch for PulseTime_s once it decides to
+
+      -- shut down - wire that switch to DECREMENT/RESET the same counter back
+
+      -- to 0, cutting the PB's actual power. Only after that pulse does this
+
+      -- script call unit.exit() itself.
+
+      ------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+      if HideWidget then unit.hideWidget() end
+
+
+      local StepDelay = DimTime_s / Steps
+
+      local tag = NDetTag:lower()
+
+
+      -- Auto-detect every LightUnit, DetectionZoneUnit, and the shutdown-pulse
+
+      -- ManualSwitch linked to this unit, any slot, no slot names required.
+
+      local lights = {}
+
+      local detectors = {}
+
+      local shutdownSwitch = nil
+
+      for _, slot in pairs(unit) do
+          if type(slot) == "table" and slot.getClass then
+              local ok, cls = pcall(slot.getClass)
+              if ok and cls == "LightUnit" then
+                  lights[#lights + 1] = slot
+              elseif ok and cls == "DetectionZoneUnit" then
+                  detectors[#detectors + 1] = slot
+              elseif ok and cls == "ManualSwitch" and not shutdownSwitch then
+                  shutdownSwitch = slot
+              end
+          end
+      end
+
+
+      -- Classify by name (getName(), not slot name) only when there is more
+
+      -- than one zone to tell apart - with a single zone there's nothing to
+
+      -- distinguish it from, so skip it and just treat it as presence.
+
+      local presenceDetectors = {}
+
+      local suppressDetectors = {}
+
+      if #detectors == 1 then
+          presenceDetectors[1] = detectors[1]
+      elseif #detectors > 1 then
+          for _, d in ipairs(detectors) do
+              local okName, name = pcall(d.getName)
+              name = (okName and name or ""):lower()
+              if name:find(tag, 1, true) then
+                  suppressDetectors[#suppressDetectors + 1] = d
+              else
+                  presenceDetectors[#presenceDetectors + 1] = d
+              end
+          end
+      end
+
+
+      if #detectors == 0 then
+          system.print("[DIMMER] WARNING: NO DETECTION ZONES FOUND")
+      end
+
+      if not shutdownSwitch then
+          system.print("[DIMMER] WARNING: NO SHUTDOWN SWITCH FOUND")
+      end
+
+      system.print(string.format("[Dimmer] %d light(s), %d presence detector(s), %d suppression detector(s), shutdown switch %s",
+          #lights, #presenceDetectors, #suppressDetectors, shutdownSwitch and "OK" or "MISSING"))
+
+      local function applyLevel(level)
+          local r, g, b = level * R / Steps, level * G / Steps, level * B / Steps
+          for _, light in ipairs(lights) do
+              pcall(light.setColor, r, g, b)
+          end
+      end
+
+
+      -- level/target count in fade steps (0..Steps). The fadeTick timer is the
+
+      -- ONLY thing that ever moves level, and the ONLY place that triggers
+
+      -- shutdown - and only when it lands on target==0 AND exitWhenDark is
+
+      -- true. exitWhenDark is false whenever target==0 was caused by a
+
+      -- suppression zone: lights go dark, but the board only powers off once
+
+      -- every presence zone is empty.
+
+      local level = 0
+
+      local target = Steps
+
+      local exitWhenDark = false
+
+      applyLevel(level)
+
+      unit.setTimer("fadeTick", StepDelay)
+
+      unit.setTimer("presencePoll", PollPeriod_s)
+
+
+      unit:onEvent("onTimer", function(self, timerTag)
+          if timerTag == "fadeTick" then
+              if level < target then level = level + 1
+              elseif level > target then level = level - 1
+              end
+              applyLevel(level)
+              if level == target then
+                  unit.stopTimer("fadeTick")
+                  if target == 0 and exitWhenDark then
+                      -- Pulse the shutdown switch (see WIRING NOTE above) so the
+                      -- external counter latch cuts our actual power; only exit
+                      -- ourselves right away if there's no switch to wait on.
+                      if shutdownSwitch then
+                          pcall(shutdownSwitch.activate)
+                          unit.setTimer("shutdownPulse", PulseTime_s)
+                      else
+                          unit.exit()
+                      end
+                  end
+              end
+
+          elseif timerTag == "presencePoll" then
+              local anyPresence = false
+              for _, d in ipairs(presenceDetectors) do
+                  local ok, occ = pcall(d.getPlayers)
+                  if ok and occ and #occ > 0 then anyPresence = true; break end
+              end
+
+              local anySuppressed = false
+              for _, d in ipairs(suppressDetectors) do
+                  local ok, occ = pcall(d.getPlayers)
+                  if ok and occ and #occ > 0 then anySuppressed = true; break end
+              end
+
+              exitWhenDark = not anyPresence
+              target = (anyPresence and not anySuppressed) and Steps or 0
+              if level ~= target then unit.setTimer("fadeTick", StepDelay) end
+
+          elseif timerTag == "shutdownPulse" then
+              if shutdownSwitch then pcall(shutdownSwitch.deactivate) end
+              unit.exit()
+          end
+      end)
+events: []
+methods: []

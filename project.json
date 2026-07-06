@@ -1,0 +1,24 @@
+{
+  "cli": {
+    "fmtVersion": 2
+  },
+  "name": "lights-dimmer",
+  "description": "Presence-driven light fader with a counter-latch-friendly shutdown pulse",
+  "sourcePath": "src",
+  "outputPath": "out",
+  "libs": [],
+  "targets": [
+    {
+      "name": "release",
+      "minify": false,
+      "handleErrors": true
+    }
+  ],
+  "builds": [
+    {
+      "name": "lightsdimmer",
+      "type": "control",
+      "slots": {}
+    }
+  ]
+}
